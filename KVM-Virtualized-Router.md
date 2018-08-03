@@ -10,10 +10,32 @@ Fedora Server 28
    * `sudo grubby --args="intel_iommu=on" --update-kernel /boot/vmlinuz-4.16.6-302.fc28.x86_64`
 
 7. Create VM
-8. Configure br-lan in VM to 10.0.0.1 (this is your gateway to the world)
-9. Route ETH1 from host into VM
-10. Configure eth1 in VM to use DHCP (this is your WAN port)
-11. Confirm the following:
-    * Within the VM, ping from 10.0.0.1 to 192.168.1.1 (because you're doing all the setup behind your existing firewall, right?)
-    * Within the VM, ping 10
-11. Via virsh
+
+    1. Use OpenWRT 18.06.0
+
+    2. Configure network
+
+    3. eth0 is attached to the bridge. Later, all other physical interfaces except WAN will be as well. Configure the bridge to use 10.0.0.1
+
+    4. eth1 or whatever is "WAN" and set to use DHCP
+
+    5. On the host:
+
+        `$ sudo virsh net-edit <network>`
+
+        `<network ipv6='yes'>`<br/>
+         `<name>vmnet</name>`<br/>
+         `<uuid>56273237-b81e-4385-a559-4956722dbf9a</uuid>`<br/>
+         `<bridge name='virbr0' stp='on' delay='0'/>`<br/>
+         `<mac address='52:54:00:3f:57:6b'/>`<br/>
+         `<domain name='vmnet'/>`<br/>
+         `<ip address='10.0.0.2' netmask='255.255.255.0'>`<br/>
+         `</ip>`<br/>
+         `</network>`<br/>
+
+    6. On the host:
+
+        `$ sudo virsh net-destroy <network>`<br/>
+        `$ sudo virsh net-start <network>`<br/>
+
+    7. You may need to restart the VM to make KVM happy.
