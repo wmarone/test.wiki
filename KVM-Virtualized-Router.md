@@ -13,6 +13,8 @@ Fedora Server 28
 
     1. Use OpenWRT 18.06.0
 
+        1. qemu-img convert -f raw -O qcow2 openwrt-18.06.2-x86-64-combined-ext4.img openwrt-18.06.2-x86-64-combined-ext4.qcow2
+
     2. Configure network
 
     3. eth0 is attached to the bridge. Later, all other physical interfaces except WAN will be as well. Configure the bridge to use 10.0.0.1
