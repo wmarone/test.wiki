@@ -39,8 +39,3 @@ Fedora Server 28
         `$ sudo virsh net-start <network>`<br/>
 
     7. You may need to restart the VM to make KVM happy.
-
-    8. On the host
-        1. Add 10.0.0.1 as your DNS server
-
-        2. Do `route add default gw 10.0.0.1` to fix routing
