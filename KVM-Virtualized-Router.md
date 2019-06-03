@@ -1,4 +1,4 @@
-Fedora Server 28
+Fedora Server 30 (yes it's taken this long, but now SFP+ works.)
 
 1. Get everything up to date
 2. Install VIM (because that's how it goes)
