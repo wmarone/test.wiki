@@ -1,1 +1,2 @@
 [[KVM Virtualized Router]]
+[[Neat console commands]]
